@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f6f5f7;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 80%;
+      background-color: white;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #FF4B2B;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    .logout-btn {
+      margin-top: 30px;
+      padding: 10px 20px;
+      background-color: #FF4B2B;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>User Dashboard</h1>
+  <p id="admin-welcome">Loading...</p>
+
+  <table id="userTable">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Password</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Users will be injected here -->
+    </tbody>
+  </table>
+
+  <button class="logout-btn" onclick="logout()">Logout</button>
+
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem("loggedInUser"));
+    const users = JSON.parse(localStorage.getItem("users") || "[]");
+
+    // Redirect if not logged in
+    if (!currentUser) {
+      window.location.href = "form.html";
+    }
+
+    // Welcome message
+    document.getElementById("admin-welcome").innerText =
+      `Welcome, ${currentUser.name} (${currentUser.email})`;
+
+    // Populate table
+    const tableBody = document.querySelector("#userTable tbody");
+    users.forEach((user, index) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${index + 1}</td>
+        <td>${user.name}</td>
+        <td>${user.email}</td>
+        <td>${user.password}</td>
+      `;
+      tableBody.appendChild(row);
+    });
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "form.html";
+    }
+  </script>
+
+</body>
+</html>

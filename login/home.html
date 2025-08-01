@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      text-align: center;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: #FF4B2B;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<h1 id="welcomeMessage">Welcome!</h1>
+
+<div id="buttonsContainer">
+  <button id="logoutBtn">Logout</button>
+</div>
+
+<script>
+  // Get logged-in user info from localStorage
+  const user = JSON.parse(localStorage.getItem('loggedInUser'));
+
+  if (!user) {
+    // No user logged in - redirect to login page
+    window.location.href = 'form.html';
+  } else {
+    // Show welcome message
+    document.getElementById('welcomeMessage').textContent = `Welcome, ${user.name}!`;
+
+    // If user is admin, show Go to Admin Panel button
+    if (user.role === 'admin') {
+      const btnContainer = document.getElementById('buttonsContainer');
+      const adminBtn = document.createElement('button');
+      adminBtn.textContent = "Go to Admin Panel";
+      adminBtn.onclick = () => {
+        window.location.href = 'admin_dashboard.html'; // redirect to admin dashboard
+      };
+      // Insert admin button before logout button
+      btnContainer.insertBefore(adminBtn, document.getElementById('logoutBtn'));
+    }
+  }
+
+  // Logout button handler
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('loggedInUser');
+    window.location.href = 'form.html';
+  });
+</script>
+
+</body>
+</html>
